@@ -1,0 +1,27 @@
+@page
+@model ErrorModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Error";
+}
+
+<div class="container py-5">
+    <h1 class="display-6 text-danger">Something went wrong</h1>
+    <p class="lead">We couldn't complete your request. Please check your input or try again.</p>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-warning">@Model.Message</div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <p><strong>Request ID:</strong> @Model.RequestId</p>
+            <p class="text-muted">Use this ID when contacting support.</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

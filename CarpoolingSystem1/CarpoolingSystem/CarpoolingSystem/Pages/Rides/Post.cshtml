@@ -1,0 +1,53 @@
+@page
+@model CarpoolingSystem.Pages.Rides.PostModel
+@{
+    Layout = "_Layout";
+}
+<h3>Post a Ride</h3>
+
+<form method="post" class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Input.DriverId" class="form-label">Driver</label>
+        <select asp-for="Input.DriverId" asp-items="Model.Drivers" class="form-select" required>
+            <option value="">Select driver...</option>
+        </select>
+        <span asp-validation-for="Input.DriverId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Input.FromLocation" class="form-label">From</label>
+        <input asp-for="Input.FromLocation" class="form-control" placeholder="From location" />
+        <span asp-validation-for="Input.FromLocation" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Input.ToLocation" class="form-label">To</label>
+        <input asp-for="Input.ToLocation" class="form-control" placeholder="To location" />
+        <span asp-validation-for="Input.ToLocation" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Input.Date" class="form-label">Date</label>
+        <input asp-for="Input.Date" type="date" class="form-control" placeholder="dd/mm/yyyy" />
+        <span asp-validation-for="Input.Date" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Input.Time" class="form-label">Time</label>
+        <input asp-for="Input.Time" type="time" class="form-control" placeholder="hh:mm" />
+        <span asp-validation-for="Input.Time" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Input.AvailableSeats" class="form-label">Seats</label>
+        <input asp-for="Input.AvailableSeats" type="number" min="1" max="8" class="form-control" placeholder="Number of seats" />
+        <span asp-validation-for="Input.AvailableSeats" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-success">Save</button>
+    </div>
+</form>
+
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

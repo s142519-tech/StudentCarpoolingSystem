@@ -1,0 +1,64 @@
+@page
+@model CarpoolingSystem.Pages.Rides.FindModel
+@{
+    Layout = "_Layout";
+}
+<h3>Find a Ride</h3>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-3">
+        <label class="form-label">From</label>
+        <input id="SearchFrom" class="form-control" placeholder="From location…" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">To</label>
+        <input id="SearchTo" class="form-control" placeholder="To location…" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Date</label>
+        <input id="SearchDate" type="date" class="form-control" placeholder="dd/mm/yyyy" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Passenger</label>
+        <select id="PassengerId" class="form-select" required>
+            <option value="">Select passenger…</option>
+            @foreach (var p in Model.Passengers)
+            {
+                <option value="@p.Value">@p.Text</option>
+            }
+        </select>
+    </div>
+</div>
+
+<form id="hiddenForm" method="post">
+    <input type="hidden" name="PassengerId" id="HiddenPassengerId" />
+</form>
+
+
+<table id="results" class="table table-striped">
+  <thead>
+    <tr>
+      <th>From</th><th>To</th><th>Date</th><th>Time</th><th>Seats</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+  @foreach (var r in Model.Initial)
+  {
+    <tr>
+      <td>@r.FromLocation</td>
+      <td>@r.ToLocation</td>
+      <td>@r.Date</td>
+      <td>@r.Time</td>
+      <td>@r.AvailableSeats</td>
+      <td><button class="btn btn-primary btn-sm request-btn" data-id="@r.RideId">Request</button></td>
+    </tr>
+  }
+  </tbody>
+</table>
+
+@section Scripts{
+<script>
+  $("#PassengerId").on("change", function(){ $("#HiddenPassengerId").val($(this).val()); });
+  $("#HiddenPassengerId").val($("#PassengerId").val());
+</script>
+}

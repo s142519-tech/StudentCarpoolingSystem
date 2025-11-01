@@ -1,0 +1,76 @@
+@page "{driverId?}"
+@model CarpoolingSystem.Pages.Rides.MineModel
+@{
+    Layout = "_Layout";
+}
+<h3>My Rides</h3>
+
+<form method="get" class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">User</label>
+    <select name="driverId" class="form-select">
+      @foreach(var d in Model.DriverOptions)
+      {
+        <option value="@d.Value" selected="@(Model.DriverId.ToString()==d.Value)">
+          @d.Text
+        </option>
+      }
+    </select>
+  </div>
+  <div class="col-md-2 align-self-end">
+    <button class="btn btn-secondary">Load</button>
+  </div>
+</form>
+
+@if (Model.Driver != null && Model.Driver.CanPostRide())
+{
+  <h5 class="mt-3">Rides I Posted</h5>
+  <table class="table table-bordered">
+    <thead><tr><th>From</th><th>To</th><th>Date</th><th>Time</th><th>Seats</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.MyRides)
+    {
+      <tr>
+        <td>@r.FromLocation</td><td>@r.ToLocation</td><td>@r.Date</td><td>@r.Time</td><td>@r.AvailableSeats</td>
+      </tr>
+    }
+    </tbody>
+  </table>
+
+  <h5>Requests For My Rides</h5>
+  <table class="table table-striped">
+    <thead><tr><th>Passenger</th><th>Ride</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var rq in Model.Incoming)
+    {
+      <tr>
+        <td>@rq.Passenger?.Name (@rq.Passenger?.Email)</td>
+        <td>@rq.Ride?.FromLocation → @rq.Ride?.ToLocation (@rq.Ride?.Date @rq.Ride?.Time)</td>
+        <td>@rq.Status</td>
+        <td>
+          @if (rq.Status == CarpoolingSystem.Models.RequestStatus.Pending)
+          {
+            <button class="btn btn-sm btn-success approve-btn" data-id="@rq.RequestId">Approve</button>
+            <button class="btn btn-sm btn-danger reject-btn" data-id="@rq.RequestId">Reject</button>
+          }
+        </td>
+      </tr>
+    }
+    </tbody>
+  </table>
+}
+
+<h5 class="mt-4">Requests I Sent (as Passenger)</h5>
+<table class="table table-striped">
+  <thead><tr><th>Passenger</th><th>Ride</th><th>Status</th></tr></thead>
+  <tbody>
+  @foreach (var rq in Model.Outgoing)
+  {
+    <tr>
+      <td>@rq.Passenger?.Name</td>
+      <td>@rq.Ride?.FromLocation → @rq.Ride?.ToLocation (@rq.Ride?.Date @rq.Ride?.Time)</td>
+      <td>@rq.Status</td>
+    </tr>
+  }
+  </tbody>
+</table>

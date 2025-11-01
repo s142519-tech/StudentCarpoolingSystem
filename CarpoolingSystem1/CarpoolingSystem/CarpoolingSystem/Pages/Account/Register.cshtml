@@ -1,0 +1,41 @@
+@page
+@model CarpoolingSystem.Pages.Account.RegisterModel
+@{
+    Layout = "_Layout";
+}
+<h3>Create Account</h3>
+
+<form method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Input.Name" class="form-label">Full name</label>
+        <input asp-for="Input.Name" class="form-control" placeholder="Full name" />
+        <span asp-validation-for="Input.Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Input.Email" class="form-label">Email</label>
+        <input asp-for="Input.Email" class="form-control" placeholder="name@squ.edu" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Input.PhoneNumber" class="form-label">Phone (optional)</label>
+        <input asp-for="Input.PhoneNumber" class="form-control" placeholder="9xxxxxxx" />
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Input.Role" class="form-label">Role</label>
+        <select asp-for="Input.Role" asp-items="Model.Roles" class="form-select" required>
+            <option value="">Select role</option>
+        </select>
+        <span asp-validation-for="Input.Role" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Input.Password" class="form-label">Password</label>
+        <input asp-for="Input.Password" type="password" class="form-control" placeholder="Enter password" />
+        <span asp-validation-for="Input.Password" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary">Register</button>
+    </div>
+</form>
+
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
